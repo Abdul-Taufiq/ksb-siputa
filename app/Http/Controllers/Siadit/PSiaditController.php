@@ -139,21 +139,21 @@ class PSiaditController extends Controller
 
                         case 'Pembukuan':
                             $jabatan = $data->status_pembukuan;
-                            if ($data->keperluan !== 'Perubahan Data SPK' && $data->keperluan !== 'Penghapusan Data SPK') {
+                            if ($data->keperluan == 'Perubahan Data SPK' || $data->keperluan == 'Penghapusan Data SPK') {
+                                $status .= '<a class="btn btn-info btn-sm disabled">NotNeed</a>';
+                            } else {
                                 $statusAfter = $this->statusAfter($data, $jabatan, $statusDropdown);
                                 return $statusAfter;
-                            } else {
-                                $status .= '<a class="btn btn-info btn-sm disabled">NotNeed</a>';
                             }
                             break;
 
                         case 'Direktur Operasional':
                             $jabatan = $data->status_dirops;
-                            if ($data->keperluan !== 'Perubahan Data SPK' && $data->keperluan !== 'Penghapusan Data SPK') {
+                            if ($data->keperluan == 'Perubahan Data SPK' || $data->keperluan == 'Penghapusan Data SPK' || $data->keperluan == 'Revisi File Upload MUK') {
+                                $status .= '<a class="btn btn-info btn-sm disabled">NotNeed</a>';
+                            } else {
                                 $statusAfter = $this->statusAfter($data, $jabatan, $statusDropdown);
                                 return $statusAfter;
-                            } else {
-                                $status .= '<a class="btn btn-info btn-sm disabled">NotNeed</a>';
                             }
                             break;
 
@@ -162,6 +162,13 @@ class PSiaditController extends Controller
                             if ($data->keperluan === 'Perubahan Data SPK' || $data->keperluan === 'Penghapusan Data SPK') {
                                 $statusAfter = $this->statusAfter($data, $jabatan, $statusDropdown);
                                 return $statusAfter;
+                            } elseif ($data->keperluan == 'Revisi File Upload MUK') {
+                                if ($data->status_pembukuan == 'Approve') {
+                                    $statusAfter = $this->statusAfter($data, $jabatan, $statusDropdown);
+                                    return $statusAfter;
+                                } else {
+                                    $status .= '<a class="btn btn-info btn-sm disabled">NotNeed</a>';
+                                }
                             } else {
                                 if ($data->status_dirops == 'Approve') {
                                     $statusAfter = $this->statusAfter($data, $jabatan, $statusDropdown);
@@ -369,7 +376,7 @@ class PSiaditController extends Controller
                     'status_akhir' => 'Proses'
                 ]);
                 // Send Email Double
-                if ($data->keperluan == 'Perubahan Data SPK') {
+                if ($data->keperluan == 'Perubahan Data SPK' || $data->keperluan == 'Penghapusan Data SPK') {
                     $userPenerima = User::where('jabatan', 'TSI')->where('email', 'not like', '%dummy%')->where('email', 'not like', '%alt%')->where('status', 'Aktif')->where('email', 'like', '%@gmail.com')->get();
                 } else {
                     $userPenerima = User::where('jabatan', 'Pembukuan')->where('email', 'not like', '%dummy%')->where('email', 'not like', '%alt%')->where('status', 'Aktif')->where('email', 'like', '%@gmail.com')->get();
@@ -406,7 +413,11 @@ class PSiaditController extends Controller
                     ]);
                 }
                 // Send Email Single
-                $userPenerima = User::where('jabatan', 'Direktur Operasional')->where('email', 'not like', '%dummy%')->where('email', 'not like', '%alt%')->where('status', 'Aktif')->where('email', 'like', '%@gmail.com')->first();
+                if ($data->keperluan == 'Revisi File Upload MUK') {
+                    $userPenerima = User::where('jabatan', 'TSI')->where('email', 'not like', '%dummy%')->where('email', 'not like', '%alt%')->where('status', 'Aktif')->where('email', 'like', '%@gmail.com')->get();
+                } else {
+                    $userPenerima = User::where('jabatan', 'Direktur Operasional')->where('email', 'not like', '%dummy%')->where('email', 'not like', '%alt%')->where('status', 'Aktif')->where('email', 'like', '%@gmail.com')->first();
+                }
                 // pemberitahuan database
                 $url = route('siadit-perubahan.index');
                 $title = 'Terdapat Form Pengajuan Baru!';
