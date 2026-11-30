@@ -23,11 +23,11 @@
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
         {{-- istall aplikasi --}}
-        <li class="nav-item" id="installAppContainer" style="display:none;">
+        {{-- <li class="nav-item" id="installAppContainer" style="display:none;">
             <a class="nav-link" href="#" id="btnInstallApp" title="Install Aplikasi">
                 <i class="fas fa-mobile-screen-button"></i>
             </a>
-        </li>
+        </li> --}}
 
         {{-- refresh button --}}
         <li class="nav-item">
@@ -70,7 +70,7 @@
                 @endforeach
 
                 <a href="/pemberitahuan" class="dropdown-item dropdown-footer">See All Notifications</a>
-                <a id="enableNotification" class="dropdown-item dropdown-footer">Turn On Notifications</a>
+                {{-- <a id="enableNotification" class="dropdown-item dropdown-footer">Turn On Notifications</a> --}}
             </div>
         </li>
 
