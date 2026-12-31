@@ -86,7 +86,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "jns_kredit",
@@ -346,7 +346,7 @@ $(document).ready(function () {
         $("#jns_kredit_edit").on("change", function () {
             var selectopt = $(this).val();
             var jns_kredit_head = document.getElementById(
-                "keterangan_jns_kredit_head_edit"
+                "keterangan_jns_kredit_head_edit",
             );
             var jns_kredit = $("#keterangan_jns_kredit_edit");
             var user_head = document.getElementById("user_head_edit");
@@ -388,7 +388,7 @@ $(document).ready(function () {
                 $("#keterangan_edit").val(response.data.keterangan);
 
                 var jns_kredit_head = document.getElementById(
-                    "keterangan_jns_kredit_head_edit"
+                    "keterangan_jns_kredit_head_edit",
                 );
                 var jns_kredit = $("#keterangan_jns_kredit_edit");
                 var user_head = document.getElementById("user_head_edit");
@@ -416,7 +416,7 @@ $(document).ready(function () {
                     user.prop("required", true);
                     $("#jns_kredit_edit").val("Lainnya");
                     $("#keterangan_jns_kredit_edit").val(
-                        response.data.jns_kredit
+                        response.data.jns_kredit,
                     );
                 }
 

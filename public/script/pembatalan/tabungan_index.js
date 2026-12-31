@@ -10,8 +10,8 @@ function loadtable(min, max, id_cabang, cari) {
         var kode = urlParams.get("kode");
 
         // kondisi memunculkan button export
-        var level = document.getElementById('user'); 
-        
+        var level = document.getElementById("user");
+
         var show = false;
         var buttons = ["colvis"];
         if (level.value == "SUPER USER" || level.value == "DIREKTUR") {
@@ -86,7 +86,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "id_transaksi",

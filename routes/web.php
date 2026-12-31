@@ -30,7 +30,7 @@ Route::get('/', function () {
     } else {
         return view('login.login');
     }
-});
+})->middleware('CekMainActive');
 
 Route::get('/clear-cache', function () {
     $commands = [
@@ -52,25 +52,27 @@ Route::get('/clear-cache', function () {
 });
 
 
-// Login
-Route::get('/login', [LoginController::class, 'index']);
-Route::post('/login', [LoginController::class, 'postlogin']);
-Route::get('/refereshcapcha', [HelperController::class, 'refereshCaptcha']);
+Route::group(['middleware' => ['permission', 'CekMaintenance', 'CekMainActive']], function () {
+    // Login
+    Route::get('/login', [LoginController::class, 'index']);
+    Route::post('/login', [LoginController::class, 'postlogin']);
+    Route::get('/refereshcapcha', [HelperController::class, 'refereshCaptcha']);
 
-// Lupa Password
-Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
-Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
-Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
-Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
+    // Lupa Password
+    Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
+    Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
+    Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
+    Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
 
-// Register
-// Route::get('/register', [RegisterController::class, 'index'])->middleware('cektsi');
-Auth::routes(['verify' => true]);
+    // Register
+    // Route::get('/register', [RegisterController::class, 'index'])->middleware('cektsi');
+    Auth::routes(['verify' => true]);
+    Auth::routes();
+});
 
 
-Auth::routes();
 
-Route::group(['middleware' => ['permission', 'CekMaintenance']], function () {
+Route::group(['middleware' => ['permission', 'CekMaintenance', 'CekMainActive']], function () {
 
     Route::group(['middleware' => ['auth']], function () {
         Route::get('/home', [HomeController::class, 'index'])->name('home');

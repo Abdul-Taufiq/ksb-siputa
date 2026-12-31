@@ -86,7 +86,7 @@ function loadtable(min, max, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "kode_inventaris",

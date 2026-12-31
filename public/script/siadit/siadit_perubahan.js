@@ -86,7 +86,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
 
                 {

@@ -91,7 +91,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "no_inventaris",
@@ -213,7 +213,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     function formatRupiah(angka) {
-        return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
     $("body").on("click", ".approve", function () {
@@ -228,7 +228,6 @@ $(document).ready(function () {
         var formAction = "/inventaris-penjualan-approve/" + idKredit;
         $("#approveForm").attr("action", formAction);
 
-
         // Fungsi untuk mengambil data barang dan menambahkannya ke select option
         $.ajax({
             url: "/get-pembeli/" + idKredit,
@@ -238,7 +237,7 @@ $(document).ready(function () {
                 var select = $("#pembanding_dipilih");
                 select.empty(); // Kosongkan opsi sebelumnya
                 select.append(
-                    '<option selected disabled value="">Pilih Barang</option>'
+                    '<option selected disabled value="">Pilih Barang</option>',
                 ); // Tambahkan opsi default
                 data.data.forEach(function (item) {
                     select.append(
@@ -248,7 +247,7 @@ $(document).ready(function () {
                             item.nama +
                             " &nbsp; | &nbsp; " +
                             formatRupiah(item.harga_tawar) +
-                            "</option>"
+                            "</option>",
                     );
                 });
             },

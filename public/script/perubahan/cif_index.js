@@ -113,7 +113,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "jns_cif",
@@ -301,14 +301,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     var addButton = document.querySelector(
-        'input[value="(+) Tambah No CIF (+)"]'
+        'input[value="(+) Tambah No CIF (+)"]',
     );
     var container = document.getElementById("tambah_cif_card");
 
     addButton.addEventListener("click", function () {
         // Temukan semua elemen input dengan nama yang sesuai pola
         var inputElements = document.querySelectorAll(
-            'input[name^="no_cif_merger_"]'
+            'input[name^="no_cif_merger_"]',
         );
 
         // Mencari nomor terbesar dari nama input
@@ -418,7 +418,7 @@ $(document).ready(function () {
             var ktp = document.getElementById("ktp_head_edit");
             var nama_ibu = document.getElementById("nama_ibu_head_edit");
             var no_cif_merger_1 = document.getElementById(
-                "no_cif_merger_head_edit"
+                "no_cif_merger_head_edit",
             );
             var alasan = document.getElementById("alasan_head_edit");
 
@@ -485,7 +485,7 @@ $(document).ready(function () {
                 var ktp = document.getElementById("ktp_head_edit");
                 var nama_ibu = document.getElementById("nama_ibu_head_edit");
                 var no_cif_merger_1 = document.getElementById(
-                    "no_cif_merger_head_edit"
+                    "no_cif_merger_head_edit",
                 );
                 var alasan = document.getElementById("alasan_head_edit");
 

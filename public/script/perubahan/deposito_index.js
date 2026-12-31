@@ -86,7 +86,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "jns_deposito",
@@ -320,7 +320,7 @@ $(document).ready(function () {
             var selain = document.getElementById("selain_sk_edit");
             var agunan = document.getElementById("data_sk_edit");
             var lain = document.getElementById(
-                "keterangan_jns_deposito_edit_head"
+                "keterangan_jns_deposito_edit_head",
             );
 
             if (selectopt == "Valuta dan Suku Bunga") {
@@ -384,7 +384,7 @@ $(document).ready(function () {
                 var selain = document.getElementById("selain_sk_edit");
                 var agunan = document.getElementById("data_sk_edit");
                 var lain = document.getElementById(
-                    "keterangan_jns_deposito_edit_head"
+                    "keterangan_jns_deposito_edit_head",
                 );
                 if (response.data.jns_deposito == "Valuta dan Suku Bunga") {
                     selain.classList.add("d-none");
@@ -400,7 +400,7 @@ $(document).ready(function () {
                     agunan.classList.add("d-none");
                     $("#jns_deposito_edit").val("Lainnya");
                     $("#keterangan_jns_deposito_edit").val(
-                        response.data.jns_deposito
+                        response.data.jns_deposito,
                     );
                 }
 

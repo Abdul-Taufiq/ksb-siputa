@@ -65,6 +65,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         // 'ceklevel' => \App\Http\Middleware\CekLevel::class,
         'permission' => \App\Http\Middleware\PermissionAccess::class,
-        'CekMaintenance' => \App\Http\Middleware\MaintenanceMiddleware::class
+        'CekMaintenance' => \App\Http\Middleware\MaintenanceMiddleware::class,
+        'CekMainActive' => \App\Http\Middleware\CekMainActive::class
     ];
 }

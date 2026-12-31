@@ -91,7 +91,7 @@ function loadtable(min, max, id_cabang, cari) {
                 },
                 {
                     data: "id_cabang",
-                    name: "id_cabang.cabang",
+                    name: "id_cabang",
                 },
                 {
                     data: "kategori_barang",
@@ -244,7 +244,10 @@ $(document).ready(function () {
                 }
 
                 var catatan_tsi = document.getElementById("catatan_tsi");
-                if (jabatan == "Direktur Operasional" || jabatan == "Direktur Utama") {
+                if (
+                    jabatan == "Direktur Operasional" ||
+                    jabatan == "Direktur Utama"
+                ) {
                     if (
                         data.inventaris.jns_pembelian ==
                         "Pembelian Dengan Speksifikasi KPM"
@@ -260,7 +263,7 @@ $(document).ready(function () {
                 var select = $("#pembanding_dipilih");
                 select.empty(); // Kosongkan opsi sebelumnya
                 select.append(
-                    '<option selected disabled value="">Pilih Barang</option>'
+                    '<option selected disabled value="">Pilih Barang</option>',
                 ); // Tambahkan opsi default
                 data.data.forEach(function (item) {
                     select.append(
@@ -274,7 +277,7 @@ $(document).ready(function () {
                             item.nama_toko +
                             " &nbsp;  &rarr;  &nbsp; " +
                             item.harga +
-                            "</option>"
+                            "</option>",
                     );
                 });
             },

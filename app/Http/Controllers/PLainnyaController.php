@@ -499,7 +499,6 @@ class PLainnyaController extends Controller
                             'nama_tsi' => 'Tidak Diperlukan',
                             'status_tsi' => 'Not Needed',
                             'tgl_status_tsi' => null,
-                            'nama_tsi' => 'Tidak Diperlukan',
                         ]);
 
                         $userPenerima = User::where('jabatan', 'Direktur Operasional')->where('email', 'not like', '%dummy%')->where('email', 'not like', '%alt%')->where('status', 'Aktif')->first();
